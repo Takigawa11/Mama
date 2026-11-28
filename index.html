@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ed">
+  <title>Мам, это всё для тебя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f8f4ed;--ink:#263b35;--muted:#64736a;--rose:#c86f66;--yellow:#e9bd62;--green:#507565;--line:#ded8cc;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .topline{height:5px;background:linear-gradient(90deg,var(--rose) 0 34%,var(--yellow) 34% 67%,var(--green) 67%)}
+    .nav{height:76px;max-width:1240px;padding:0 34px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .wordmark{font-family:var(--serif);font-size:20px;font-weight:600}.wordmark span{color:var(--rose)}
+    .nav a{font-size:13px;text-decoration:none;color:var(--muted)}
+    .hero{position:relative;min-height:690px;max-width:1240px;margin:auto;padding:56px 34px 88px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;overflow:hidden}
+    .hero-copy{position:relative;z-index:2;padding:20px 0 44px;animation:rise .9s both}
+    .eyebrow{display:flex;align-items:center;gap:11px;text-transform:uppercase;letter-spacing:0;font-size:12px;font-weight:700;color:var(--rose)}
+    .eyebrow:before{content:'';width:30px;height:1px;background:currentColor}
+    h1{font:500 clamp(48px,6vw,78px)/1.08 var(--serif);letter-spacing:0;margin:26px 0 22px;max-width:590px}
+    h1 em{color:var(--rose);font-weight:500}
+    .hero-copy p{font-size:16px;line-height:1.8;color:var(--muted);max-width:420px;margin:0 0 30px}
+    .button{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:white;text-decoration:none;padding:15px 21px;font-size:13px;border-radius:3px;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px);background:var(--green)}
+    .button span{font-size:18px}
+    .hero-art{height:500px;position:relative;animation:appear 1.1s .15s both}
+    .hero-photo{position:absolute;right:6%;top:0;width:74%;height:94%;object-fit:cover;object-position:center 45%;border-radius:48% 48% 3px 3px;box-shadow:0 20px 50px #293b321c}
+    .hero-photo-border{position:absolute;right:1%;top:4%;width:74%;height:94%;border:1px solid #c86f6670;border-radius:48% 48% 3px 3px;transform:rotate(4deg)}
+    .flower{position:absolute;color:var(--yellow);font-size:48px;animation:sway 5s ease-in-out infinite;line-height:1}
+    .flower.one{top:13%;left:0}.flower.two{right:0;bottom:9%;font-size:34px;animation-delay:-2s;color:var(--rose)}
+    .photo-note{position:absolute;left:1%;bottom:11%;background:#fffdf8;padding:17px 20px;box-shadow:0 8px 25px #293b3214;transform:rotate(-4deg);font:italic 17px var(--serif);color:var(--green)}
+    .scroll-hint{position:absolute;bottom:28px;left:34px;color:var(--muted);font-size:11px;letter-spacing:0;text-transform:uppercase;display:flex;align-items:center;gap:12px}.scroll-hint:after{content:'';height:1px;width:42px;background:var(--line)}
+    .memory{background:#fffdf8;padding:92px 34px 104px}
+    .section-inner{max-width:1172px;margin:auto}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:38px;gap:30px}
+    .section-head h2,.letter h2{font:500 44px/1.15 var(--serif);letter-spacing:0;margin:13px 0 0}
+    .section-head p{max-width:280px;color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 3px}
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:240px 260px;gap:16px}
+    .photo{position:relative;margin:0;overflow:hidden;background:#e9e3d8;isolation:isolate}
+    .photo:nth-child(1){grid-column:span 5}.photo:nth-child(2){grid-column:span 3}.photo:nth-child(3){grid-column:span 4}.photo:nth-child(4){grid-column:span 3}.photo:nth-child(5){grid-column:span 4}.photo:nth-child(6){grid-column:span 5}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+    .photo:hover img{transform:scale(1.045)}
+    .photo figcaption{position:absolute;inset:auto 0 0;padding:36px 17px 15px;background:linear-gradient(transparent,#1119);color:white;font-size:12px;opacity:0;transform:translateY(5px);transition:.25s;z-index:1}
+    .photo:hover figcaption,.photo:focus-within figcaption{opacity:1;transform:translateY(0)}
+    .letter{padding:100px 34px 96px;background:#e9eee7;position:relative;overflow:hidden}
+    .letter-inner{max-width:760px;margin:auto;text-align:center;position:relative;z-index:1}
+    .letter .eyebrow{justify-content:center}
+    .letter h2{font-size:48px;margin:17px 0 28px}
+    .letter-copy{font:19px/1.9 var(--serif);color:#45594f;text-align:left}
+    .letter-copy p{margin:0 0 18px}
+    .signature{margin-top:26px;text-align:right;font:italic 22px var(--serif);color:var(--rose)}
+    .letter-deco{position:absolute;font-size:100px;color:#50756515;top:22px;left:7%;transform:rotate(-20deg)}
+    .letter-deco.right{left:auto;right:7%;top:auto;bottom:15px;transform:rotate(18deg);color:#c86f6615}
+    footer{padding:26px 34px;max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+    .heart{color:var(--rose);font-size:17px;vertical-align:-1px;animation:pulse 1.5s infinite}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    @keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    @keyframes sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-8px)}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+    @media(max-width:760px){.nav{height:64px;padding:0 21px}.nav a{font-size:12px}.hero{min-height:auto;padding:40px 22px 78px;grid-template-columns:1fr;gap:0}.hero-copy{padding:18px 0 5px}h1{font-size:clamp(46px,13vw,68px);margin:20px 0 17px}.hero-copy p{font-size:15px}.hero-art{height:min(112vw,440px);margin:20px 0 0}.hero-photo{right:9%;width:76%;height:95%}.hero-photo-border{right:4%;width:76%;height:95%}.photo-note{left:0;bottom:10%;font-size:15px;padding:14px 16px}.flower.one{top:8%;left:0}.scroll-hint{left:22px;bottom:20px}.memory{padding:68px 21px 74px}.section-head{display:block;margin-bottom:25px}.section-head h2,.letter h2{font-size:37px}.section-head p{margin-top:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 180px 220px;gap:10px}.photo:nth-child(n){grid-column:span 1}.photo:nth-child(1){grid-column:span 2}.photo:nth-child(6){grid-column:span 2}.photo figcaption{opacity:1;transform:none;padding:30px 11px 11px;font-size:11px}.letter{padding:74px 23px 68px}.letter h2{font-size:40px}.letter-copy{font-size:17px}.letter-deco{font-size:64px;left:2%;top:8px}.letter-deco.right{right:1%;bottom:0}footer{padding:22px;gap:12px;font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <nav class="nav" aria-label="Главная навигация">
+    <div class="wordmark">для <span>мамы</span></div>
+    <a href="#photos">Наши воспоминания&nbsp; ↓</a>
+  </nav>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow">Самому родному человеку</div>
+        <h1 id="title">Мам, ты —<br><em>моё тепло</em></h1>
+        <p>Спасибо за твою заботу, за смех, за поддержку и за каждый день, который становится лучше просто потому, что ты рядом.</p>
+        <a class="button" href="#letter">Для тебя, с любовью <span aria-hidden="true">♡</span></a>
+      </div>
+      <div class="hero-art" aria-label="Фотография мамы и ребёнка">
+        <div class="hero-photo-border"></div>
+        <img class="hero-photo" src="мама%201.jpg" alt="Мама и Артур вместе в театре">
+        <span class="flower one" aria-hidden="true">✳</span><span class="flower two" aria-hidden="true">✿</span>
+        <div class="photo-note">Моё любимое место — рядом с тобой</div>
+      </div>
+      <div class="scroll-hint">листай ниже</div>
+    </section>
+    <section class="memory" id="photos">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Маленькая история о большом счастье</div><h2>Моменты, которые<br>хочется хранить</h2></div>
+          <p>Каждая фотография — кусочек нашего общего счастья. И таких моментов впереди ещё очень много.</p>
+        </div>
+        <div class="gallery">
+          <figure class="photo reveal"><img src="мама%202.jpg" alt="Прогулка вдвоём среди осенних берёз" loading="lazy"><figcaption>Даже прохладный день теплее, когда мы вместе</figcaption></figure>
+          <figure class="photo reveal"><img src="мама%203.jpg" alt="Мама в путешествии на фоне горы" loading="lazy"><figcaption>Ты умеешь находить красоту в каждом путешествии</figcaption></figure>
+          <figure class="photo reveal"><img src="мама%204.jpg" alt="Улыбка мамы в зимний вечер" loading="lazy"><figcaption>Твоя улыбка согревает даже зимой</figcaption></figure>
+          <figure class="photo reveal"><img src="мама%205.jpg" alt="Мама на вершине с видом на долину" loading="lazy"><figcaption>С тобой хочется покорять любые вершины</figcaption></figure>
+          <figure class="photo reveal"><img src="мама%206.jpg" alt="Вся семья вместе на вершине" loading="lazy"><figcaption>Самое главное — когда мы все рядом</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="letter" id="letter">
+      <span class="letter-deco" aria-hidden="true">✿</span><span class="letter-deco right" aria-hidden="true">✳</span>
+      <div class="letter-inner reveal">
+        <div class="eyebrow">Открытка для тебя</div>
+        <h2>Любимая мама!</h2>
+        <div class="letter-copy">
+          <p>С Днём матери! Хочу сказать тебе самое важное: я очень тебя люблю.</p>
+          <p>Спасибо за твоё большое сердце, за добрые слова в нужный момент и за то, что рядом с тобой всегда спокойно и уютно. Ты вдохновляешь меня быть смелее, замечать хорошее и не забывать улыбаться.</p>
+          <p>Пусть у тебя будет много поводов радоваться, больше времени на себя и как можно больше счастливых дней. А я всегда буду рядом — обнять, рассмешить и напомнить, какая ты замечательная.</p>
+        </div>
+        <div class="signature">Крепко обнимаю. Твой Артур <span class="heart">♥</span></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Сделано с любовью для самой лучшей мамы</span><span>♡ &nbsp; С Днём матери</span></footer>
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.12 });
+      items.forEach(item => observer.observe(item));
+    } else items.forEach(item => item.classList.add('visible'));
+  </script>
+</body>
+</html>
